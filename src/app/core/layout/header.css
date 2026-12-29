@@ -1,0 +1,126 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(244 239 225 / 0.5);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.site-header.scrolled {
+  border-bottom-color: var(--c-line);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.07);
+}
+.bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 74px;
+}
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+nav a {
+  position: relative;
+  padding: 0.4rem 0;
+  color: var(--c-ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 12 1, 22 7, 32 4 S 50 2, 58 5' fill='none' stroke='%235a672f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+nav a:hover {
+  color: var(--c-olive);
+}
+nav a:hover::after,
+nav a.active::after {
+  transform: scaleX(1);
+}
+nav a.active {
+  color: var(--c-olive);
+}
+
+.social {
+  color: var(--c-olive);
+}
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--c-olive);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.burger.x span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger.x span:nth-child(2) {
+  opacity: 0;
+}
+.burger.x span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+  }
+  .social {
+    justify-self: end;
+  }
+  .burger {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--c-cream);
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.08);
+    padding: 0.5rem 1rem 1rem;
+  }
+  nav.open {
+    display: flex;
+  }
+  nav a {
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  nav a::after {
+    display: none;
+  }
+}

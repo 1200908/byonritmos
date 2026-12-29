@@ -1,0 +1,112 @@
+<app-page-header
+  eyebrow="Associação"
+  title="Associação Byonritmos"
+  lead="Uma associação cultural de Baião que promove eventos de música, dança, criação artística e sustentabilidade."
+/>
+
+<nav class="container subnav" aria-label="Secções da página">
+  <a href="#quem-somos" (click)="go($event, 'quem-somos')">Quem somos</a>
+  <a href="#o-que-promovemos" (click)="go($event, 'o-que-promovemos')">O que promovemos</a>
+  <a href="#percurso" (click)="go($event, 'percurso')">Percurso</a>
+  <a href="#noticias" (click)="go($event, 'noticias')">Notícias</a>
+</nav>
+
+<section id="quem-somos" class="container block">
+  <h2>Quem somos</h2>
+  <div class="split">
+    <div>
+      <p>
+        A Associação Byonritmos promove eventos culturais em Baião, com o apoio do Município de Baião. As suas
+        atividades cruzam música, dança, oficinas criativas e sensibilização ambiental, com propostas para diferentes
+        idades.
+      </p>
+      <p>
+        A identidade da associação está ligada à natureza, à dança, à tradição e à sustentabilidade. Para além dos
+        concertos e da dança, os seus eventos já incluíram espaços para artistas, artesanato, gastronomia, passeios
+        pedestres e atividades para crianças e famílias.
+      </p>
+      <div class="pending">
+        <strong>Missão e valores:</strong> texto oficial a fornecer pela associação.
+      </div>
+    </div>
+    <aside class="org">
+      <img src="images/logo-byonritmos.png" alt="Logótipo da Associação Byonritmos" />
+      <div class="support">
+        <small>Apoio</small>
+        <img src="images/logos/baiao1.png" alt="Município de Baião" />
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="o-que-promovemos" class="container block">
+  <h2>O que promovemos</h2>
+  <div class="cards">
+    @for (a of activities; track a.title) {
+      <article class="card">
+        <span class="icon" aria-hidden="true">{{ a.icon }}</span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </article>
+    }
+  </div>
+  <p class="cta-line">
+    Os eventos variam no formato e no local. <a routerLink="/agenda" class="arrow-link">Ver próximos eventos na Agenda <span class="arrow" aria-hidden="true">→</span></a>
+  </p>
+</section>
+
+<section id="percurso" class="container block">
+  <h2>Percurso</h2>
+  <ol class="timeline">
+    @for (m of milestones; track m.year) {
+      <li>
+        <span class="year">{{ m.year }}</span>
+        <div class="body">
+          <h3>{{ m.title }}</h3>
+          @if (m.place) {
+            <p class="place">{{ m.place }}</p>
+          }
+          <p>{{ m.description }}</p>
+          @if (m.caveat) {
+            <p class="caveat">{{ m.caveat }}</p>
+          }
+          <small>Fonte: {{ m.source.name }} ({{ m.source.domain }})</small>
+        </div>
+      </li>
+    }
+  </ol>
+  <p class="cta-line"><a routerLink="/arquivo" class="arrow-link">Ver fotografias e cartazes no Arquivo <span class="arrow" aria-hidden="true">→</span></a></p>
+</section>
+
+<section id="noticias" class="container block">
+  <div class="news-heading">
+    <h2>Notícias</h2>
+  </div>
+
+  @if (news.loading()) {
+    <p class="news-status">A carregar o arquivo de notícias…</p>
+  } @else if (news.error()) {
+    <p class="news-status">Não foi possível carregar as notícias neste momento.</p>
+  } @else {
+    <div class="news">
+      @for (n of news.visible(); track n.id) {
+        <a class="news-card card" [href]="n.url" target="_blank" rel="noopener">
+          <img [src]="n.image" [alt]="n.imageAlt" loading="lazy" />
+          <span class="news-body">
+            <small>{{ n.date }} · {{ n.source.name }}</small>
+            <h3>{{ n.title }}</h3>
+            <p>{{ n.summary }}</p>
+            <span class="read-more">Ler notícia original <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      }
+    </div>
+    @if (news.hasMore()) {
+      <div class="news-more">
+        <button type="button" (click)="news.showMore()">
+          Mostrar mais notícias <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    }
+  }
+</section>

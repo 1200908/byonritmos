@@ -1,0 +1,140 @@
+<section class="hero wave-bottom">
+  <div class="container hero-content">
+    <h1>
+      <img class="hero-logo" ngSrc="images/logo-byonritmos.png" width="310" height="232" priority alt="" />
+      <span class="sr-only">Byonritmos</span>
+    </h1>
+    <p class="tagline">música, dança &amp; natureza em Baião</p>
+
+    @if (events.next(); as next) {
+      <div class="next">
+        <span class="next-label">Próximo encontro</span>
+        <strong class="next-title">{{ next.title }}</strong>
+        <span class="next-meta">{{ next.startDate | date: 'dd/MM/yyyy' }} · {{ next.place }}</span>
+        @if (events.daysToNext(); as days) {
+          <span class="countdown">faltam <b>{{ days }}</b> {{ days === 1 ? 'dia' : 'dias' }}</span>
+        } @else {
+          <span class="countdown"><b>É hoje!</b></span>
+        }
+      </div>
+      <div class="cta">
+        <a routerLink="/agenda" class="btn primary">Ver agenda</a>
+        @if (next.registrationUrl) {
+          <a [href]="next.registrationUrl" target="_blank" rel="noopener" class="btn ghost">Inscrever-me</a>
+        }
+      </div>
+    } @else {
+      <p class="lead">
+        Uma associação cultural que junta pessoas à volta da música, da dança, da criação artística e da natureza.
+      </p>
+      <div class="cta">
+        <a routerLink="/agenda" class="btn primary">Próximos eventos</a>
+        <a routerLink="/associacao" class="btn ghost">Conhecer a associação</a>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container block">
+  <div class="row-head">
+    <h2>Próximos eventos</h2>
+    <a routerLink="/agenda" class="hand-link arrow-link">ver agenda completa <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  @if (events.next(); as next) {
+    <div class="events">
+      <app-event-card [event]="next" [featured]="true" />
+      @for (e of moreEvents(); track e.id) {
+        <app-event-card [event]="e" />
+      }
+    </div>
+  } @else {
+    <div class="no-events card">
+      <svg class="leaf" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 40 C 8 18, 22 6, 42 6 C 42 26, 30 40, 8 40Z" />
+        <path d="M8 40 L 32 16" class="vein" />
+      </svg>
+      <div>
+        <strong>Novos eventos a germinar</strong>
+        <p>A associação está a preparar a próxima programação. Deixa o teu contacto abaixo para seres dos primeiros a saber.</p>
+      </div>
+    </div>
+  }
+</section>
+
+<section class="container block">
+  <app-notify-form />
+</section>
+
+<div class="band wave-both">
+  <section class="container band-inner">
+    <div class="intro">
+      <h2>Quem somos</h2>
+      <p>
+        A Associação Byonritmos promove eventos culturais em Baião que cruzam música, dança, criação artística e
+        participação comunitária, com uma identidade ligada à natureza, à tradição e à sustentabilidade.
+      </p>
+      <p>
+        O festival Byonritmos é o seu evento mais conhecido, mas a associação dinamiza também acampamentos, oficinas
+        e atividades de sensibilização ambiental para várias idades.
+      </p>
+      <a routerLink="/associacao" class="hand-link arrow-link">conhecer a associação <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="photos">
+      <figure class="polaroid">
+        <img ngSrc="images/danca-publicada-2019.jpg" width="1500" height="923" alt="Adultos e crianças a dançar" />
+        <figcaption>dança para todas as idades</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <img ngSrc="images/publico-publicada-2014.jpg" width="1253" height="768" alt="Público a cantar num concerto" />
+        <figcaption>concertos ao ar livre</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<section class="container block">
+  <h2>O que promovemos</h2>
+  <div class="cards">
+    @for (p of pillars; track p.title; let i = $index) {
+      <article class="card pillar">
+        <span class="blob" [attr.data-i]="i" aria-hidden="true">{{ icons[p.icon] }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="container block related-news">
+  <div class="row-head">
+    <h2>Notícias relacionadas</h2>
+    <a routerLink="/associacao" fragment="noticias" class="hand-link arrow-link"
+      >todas as notícias <span class="arrow" aria-hidden="true">→</span></a
+    >
+  </div>
+
+  @if (news.loading()) {
+    <p class="news-status">A carregar notícias…</p>
+  } @else if (news.latest().length) {
+    <div class="news-grid">
+      @for (n of news.latest(); track n.id) {
+        <a class="news-teaser card" [href]="n.url" target="_blank" rel="noopener">
+          <img [src]="n.image" [alt]="n.imageAlt" loading="lazy" />
+          <span>
+            <small>{{ n.date }} · {{ n.source.name }}</small>
+            <strong>{{ n.title }}</strong>
+            <em>ler notícia <span class="arrow" aria-hidden="true">→</span></em>
+          </span>
+        </a>
+      }
+    </div>
+  }
+</section>
+
+<section class="container block">
+  <a routerLink="/arquivo" class="media-box">
+    <img ngSrc="images/concerto-publicada-2017.jpg" width="1600" height="900"
+      alt="Público em frente ao palco durante um concerto noturno" />
+    <span class="media-label">memórias de edições anteriores <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+</section>
