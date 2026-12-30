@@ -22,7 +22,7 @@ export class Home implements OnInit {
   protected readonly moreEvents = computed(() => this.events.upcoming().slice(1, 4));
 
   protected readonly icons: Record<Pillar['icon'], string> = {
-    note: '♬',
+    note: '♫',
     dance: '✺',
     leaf: '❦',
     people: '☼',

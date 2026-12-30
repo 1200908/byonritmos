@@ -17,7 +17,7 @@ export class About implements OnInit {
 
   protected readonly activities = [
     {
-      icon: '♬',
+      icon: '♫',
       title: 'Festival Byonritmos',
       text: 'O evento mais conhecido da associação, com várias edições desde pelo menos 2011: concertos, dança, oficinas e atividades paralelas.',
     },

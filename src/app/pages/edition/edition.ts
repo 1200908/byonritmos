@@ -53,12 +53,12 @@ import { Sponsors } from '../../shared/sponsors/sponsors';
       </section>
 
       <section class="container block">
-        <a routerLink="/arquivo" class="arrow-link back"><span class="arrow" aria-hidden="true">+</span> Voltar ao arquivo</a>
+        <a routerLink="/arquivo" class="arrow-link back"><span class="arrow" aria-hidden="true">←</span> Voltar ao arquivo</a>
       </section>
     } @else {
       <app-page-header title="Edição não encontrada" />
       <section class="container block">
-        <a routerLink="/arquivo" class="arrow-link back"><span class="arrow" aria-hidden="true">+</span> Voltar ao arquivo</a>
+        <a routerLink="/arquivo" class="arrow-link back"><span class="arrow" aria-hidden="true">←</span> Voltar ao arquivo</a>
       </section>
     }
   `,
