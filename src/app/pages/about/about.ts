@@ -22,7 +22,7 @@ export class About implements OnInit {
       text: 'O evento mais conhecido da associação, com várias edições desde pelo menos 2011: concertos, dança, oficinas e atividades paralelas.',
     },
     {
-      icon: '⮝',
+      icon: '⛺',
       title: 'Acampamentos',
       text: 'Encontros de um ou mais dias na natureza, com atividades em grupo e inscrição prévia.',
     },

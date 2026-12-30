@@ -36,10 +36,20 @@ import { NOTIFY_EMAIL } from '../../core/site-data';
       gap: 1.5rem;
       align-items: center;
     }
-    h2 { color: inherit; margin: 0 0 0.25rem; }
-    h2::after { display: none; }
-    p { margin: 0; }
-    form { display: flex; gap: 0.5rem; }
+    h2 {
+      color: inherit;
+      margin: 0 0 0.25rem;
+    }
+    h2::after {
+      display: none;
+    }
+    p {
+      margin: 0;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
     input {
       flex: 1;
       padding: 0.75rem 1.1rem;
@@ -57,7 +67,10 @@ import { NOTIFY_EMAIL } from '../../core/site-data';
       cursor: pointer;
     }
     .ok,
-    .soon { grid-column: 1 / -1; opacity: 0.9; }
+    .soon {
+      grid-column: 1 / -1;
+      opacity: 0.9;
+    }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -66,7 +79,9 @@ import { NOTIFY_EMAIL } from '../../core/site-data';
       clip: rect(0 0 0 0);
     }
     @media (max-width: 720px) {
-      .notify { grid-template-columns: 1fr; }
+      .notify {
+        grid-template-columns: 1fr;
+      }
     }
   `,
 })

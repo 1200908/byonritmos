@@ -144,7 +144,15 @@ export const ARCHIVE: ArchiveEdition[] = [
     year: 2018,
     label: '13.ª edição',
     place: 'Casa de Chavães',
-    highlights: ['Andarilhos', 'Projecto Bug', 'Luca Argel', 'Zulu Zulu', 'Octa Push', 'TURFU', 'Oficinas de sustentabilidade e dança'],
+    highlights: [
+      'Andarilhos',
+      'Projecto Bug',
+      'Luca Argel',
+      'Zulu Zulu',
+      'Octa Push',
+      'TURFU',
+      'Oficinas de sustentabilidade e dança',
+    ],
     note: 'Registo histórico do cartaz. Não é indicação de futuras atuações.',
     images: ['images/cartaz-2018.jpg'],
   },
@@ -160,7 +168,13 @@ export const ARCHIVE: ArchiveEdition[] = [
     year: 2011,
     label: 'Edição de 2011',
     place: 'Praia fluvial da Fraga, Ovil',
-    highlights: ['Música e dança', 'Passeios pedestres e pintura coletiva', 'Exposição de artistas (ByonArtes)', 'Artesanato e gastronomia', 'Campismo gratuito'],
+    highlights: [
+      'Música e dança',
+      'Passeios pedestres e pintura coletiva',
+      'Exposição de artistas (ByonArtes)',
+      'Artesanato e gastronomia',
+      'Campismo gratuito',
+    ],
   },
 ];
 
@@ -273,7 +287,13 @@ export const PENDING_CONFIRMATION: PendingItem[] = [
   { title: 'Próxima edição', description: 'Estado e calendário de uma eventual próxima edição.' },
   { title: 'Texto oficial', description: 'Missão, história e valores.' },
   { title: 'Contactos públicos', description: 'Nome e contactos públicos da organização.' },
-  { title: 'Identidade visual', description: 'Logótipo oficial e autorização para usar fotografias e vídeos.' },
-  { title: 'Detalhes da edição', description: 'Programa, recinto, bilhetes, campismo e acessibilidade, se houver edição anunciada.' },
+  {
+    title: 'Identidade visual',
+    description: 'Logótipo oficial e autorização para usar fotografias e vídeos.',
+  },
+  {
+    title: 'Detalhes da edição',
+    description: 'Programa, recinto, bilhetes, campismo e acessibilidade, se houver edição anunciada.',
+  },
   { title: 'Presença online', description: 'Redes sociais oficiais e eventual domínio existente.' },
 ];

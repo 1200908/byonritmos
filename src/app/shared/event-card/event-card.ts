@@ -53,10 +53,25 @@ import { EventsService } from '../../core/events.service';
     </article>
   `,
   styles: `
-    .ev { overflow: hidden; height: 100%; }
-    img { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .featured img { height: 260px; }
-    .body { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.25rem; }
+    .ev {
+      overflow: hidden;
+      height: 100%;
+    }
+    img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .featured img {
+      height: 260px;
+    }
+    .body {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
     .date {
       background: var(--grad-brand);
       color: var(--c-cream);
@@ -67,8 +82,16 @@ import { EventsService } from '../../core/events.service';
       display: grid;
       align-self: start;
     }
-    .day { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
-    .month { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em; }
+    .day {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+    .month {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
     .cat,
     .open,
     .free {
@@ -83,11 +106,30 @@ import { EventsService } from '../../core/events.service';
       background: var(--c-cream-2);
       color: var(--c-olive);
     }
-    .open { background: var(--c-olive); color: var(--c-cream); }
-    .free { background: var(--c-teal); color: var(--c-cream); }
-    h3 { margin: 0.5rem 0 0.25rem; color: var(--c-olive); font-size: 2rem; }
-    .meta { color: var(--c-muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
-    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .open {
+      background: var(--c-olive);
+      color: var(--c-cream);
+    }
+    .free {
+      background: var(--c-teal);
+      color: var(--c-cream);
+    }
+    h3 {
+      margin: 0.5rem 0 0.25rem;
+      color: var(--c-olive);
+      font-size: 2rem;
+    }
+    .meta {
+      color: var(--c-muted);
+      font-size: 0.9rem;
+      margin: 0 0 0.5rem;
+    }
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
     .btn-sm {
       padding: 0.4rem 0.9rem;
       border-radius: 22px 16px 20px 14px / 16px 22px 14px 20px;
@@ -97,7 +139,10 @@ import { EventsService } from '../../core/events.service';
       font-size: 0.85rem;
       text-decoration: none;
     }
-    .btn-sm.primary { background: var(--c-olive); color: var(--c-cream); }
+    .btn-sm.primary {
+      background: var(--c-olive);
+      color: var(--c-cream);
+    }
   `,
 })
 export class EventCard {

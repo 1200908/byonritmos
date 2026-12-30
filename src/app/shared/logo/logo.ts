@@ -11,8 +11,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     [height]="size()"
   />`,
   styles: `
-    :host { display: inline-flex; }
-    img { display: block; height: auto; }
+    :host {
+      display: inline-flex;
+    }
+    img {
+      display: block;
+      height: auto;
+    }
   `,
 })
 export class Logo {

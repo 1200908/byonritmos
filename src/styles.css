@@ -1,3 +1,38 @@
+/* ---------- Fontes (alojadas localmente em public/fonts) ---------- */
+@font-face {
+  font-family: 'Amatic SC';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/amatic-sc-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Amatic SC';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/amatic-sc-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Paleta Byonritmos: verde-oliva → petróleo, papel creme ---------- */
 :root {
   --c-olive: #5a672f;
   --c-olive-2: #606c20;
@@ -9,61 +44,259 @@
   --c-cream-2: #e8e1cb;
   --c-paper: #fbf8ef;
   --c-ink: #26301f;
-  --c-muted: #566556;
+  --c-muted: #5f6656;
   --c-line: #d8cfb2;
+
+  /* Aliases usados pelos componentes */
   --c-forest: var(--c-olive);
   --c-forest-2: var(--c-teal);
   --c-sun: #efe4bd;
   --c-sun-soft: #e6e9cf;
   --c-terra: var(--c-teal);
-  --grad-brand: linear-gradient(135deg, var(--c-olive) 0%, var(--c-moss) 50%, var(--c-teal) 100%);
+
+  --grad-brand: linear-gradient(180deg, var(--c-olive) 0%, var(--c-moss) 50%, var(--c-teal) 100%);
+
+  /* Cantos irregulares, como recortados à mão */
   --radius: 22px 14px 26px 12px / 14px 24px 12px 26px;
   --blob: 58% 42% 55% 45% / 45% 55% 42% 58%;
-  --font-display: 'Amatic SC', 'Segoe Print', 'Comic Sans MS', cursive;
+
+  --font-display: 'Amatic SC', 'Segoe Print', cursive;
   --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
-  --paper-noise: none;
-  --wave-h: clamp(26px, 5.6vw, 80px);
-  --brush: linear-gradient(currentColor, currentColor);
+
+  /* Textura de papel (ruído SVG subtil) */
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html, body { overflow-x: clip; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.05rem;
   color: var(--c-ink);
-  background: var(--c-cream);
+  background-color: var(--c-cream);
+  background-image: var(--paper-noise);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: .02em; }
-h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); color: var(--c-olive); margin: 0 0 1.5rem; }
-h2::after { content: ''; display: block; width: 110px; height: 5px; margin-top: .65rem; background: var(--c-teal); border-radius: 100%; transform: rotate(-2deg); opacity: .7; }
-h3 { font-size: 1.9rem; }
-a { color: var(--c-teal); text-underline-offset: 3px; }
-:focus-visible { outline: 3px dashed var(--c-feather); outline-offset: 3px; }
-::selection { background: var(--c-olive); color: var(--c-cream); }
-.container { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
-.btn { display: inline-block; padding: .7rem 1.6rem; border-radius: 30px 22px 28px 20px / 22px 30px 20px 28px; font-weight: 800; text-decoration: none; border: 2px solid var(--c-cream); letter-spacing: .02em; transition: transform .2s ease, background .2s ease; }
-.btn:hover { transform: rotate(-1deg) translateY(-2px); }
-.btn.primary { background: var(--c-cream); color: var(--c-olive); }
-.btn.ghost { color: var(--c-cream); }
-.btn.ghost:hover { background: rgb(255 255 255 / 12%); }
-.arrow-link { position: relative; display: inline-block; padding-bottom: 8px; font-weight: 700; text-decoration: none; color: inherit; }
-.arrow-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; border-radius: 100%; }
-.arrow-link.back::after { transform-origin: right; }
-.arrow-link .arrow { display: inline-block; transition: transform .25s ease; }
-.arrow-link:hover::after, .arrow-link:focus-visible::after { transform: scaleX(1); }
-.arrow-link:hover .arrow, .arrow-link:focus-visible .arrow { transform: translateX(6px); }
-.arrow-link.back:hover .arrow, .arrow-link.back:focus-visible .arrow { transform: translateX(-6px); }
-.card { background: var(--c-paper); border: 1.5px solid var(--c-line); border-radius: var(--radius); box-shadow: 3px 4px 0 rgb(90 103 47 / 10%); transition: transform .25s ease, box-shadow .25s ease; }
-.card:hover { transform: rotate(-.4deg) translateY(-2px); box-shadow: 5px 7px 0 rgb(90 103 47 / 14%); }
-.polaroid { background: #fff; padding: .6rem .6rem 2.2rem; box-shadow: 0 10px 24px rgb(38 48 31 / 18%); transform: rotate(-2deg); transition: transform .3s ease; }
-.polaroid:nth-child(even) { transform: rotate(1.8deg); }
-.polaroid:hover { transform: rotate(0) scale(1.02); }
-.wave-bottom, .wave-top, .wave-both { position: relative; }
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  color: var(--c-olive);
+  margin: 0 0 1rem;
+}
+
+/* Sublinhado pincelado nos títulos de secção */
+h2::after {
+  content: '';
+  display: block;
+  width: 110px;
+  height: 10px;
+  margin-top: 0.15rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 10'%3E%3Cpath d='M2 6 C 20 2, 35 9, 55 5 S 90 2, 108 6' fill='none' stroke='%23306165' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat;
+  opacity: 0.7;
+}
+
+h3 {
+  font-size: 1.9rem;
+}
+
+a {
+  color: var(--c-teal);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--c-feather);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--c-olive);
+  color: var(--c-cream);
+}
+
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Botões (forma de seixo) ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 30px 22px 28px 20px / 22px 30px 20px 28px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--c-cream);
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+.btn:hover {
+  transform: rotate(-1deg) translateY(-1px);
+}
+.btn.primary {
+  background: var(--c-cream);
+  color: var(--c-olive);
+}
+.btn.ghost {
+  color: var(--c-cream);
+}
+.btn.ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Links com seta ----------
+   Uso: <a class="arrow-link">Texto <span class="arrow">→</span></a>
+   No hover a seta avança (ou recua, com .back) e surge o traço de pincel,
+   na cor do próprio texto, por isso funciona em fundo claro e escuro. */
+.arrow-link {
+  position: relative;
+  display: inline-block;
+  /* Reserva fixa para o traço, evitando margens diferentes entre secções. */
+  padding-bottom: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+.arrow-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: currentColor;
+  -webkit-mask: var(--brush) no-repeat center / 100% 100%;
+  mask: var(--brush) no-repeat center / 100% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.arrow-link.back::after {
+  transform-origin: right;
+}
+.arrow-link .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.arrow-link:hover::after,
+.arrow-link:focus-visible::after {
+  transform: scaleX(1);
+}
+.arrow-link:hover .arrow,
+.arrow-link:focus-visible .arrow {
+  transform: translateX(6px);
+}
+.arrow-link.back:hover .arrow,
+.arrow-link.back:focus-visible .arrow {
+  transform: translateX(-6px);
+}
+
+/* ---------- Superfícies orgânicas reutilizáveis ---------- */
+.card {
+  background: var(--c-paper);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: 3px 4px 0 rgb(90 103 47 / 0.1);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: rotate(-0.4deg) translateY(-2px);
+  box-shadow: 5px 7px 0 rgb(90 103 47 / 0.14);
+}
+
+/* Fotografia tipo polaroide */
+.polaroid {
+  background: #fff;
+  padding: 0.6rem 0.6rem 2.2rem;
+  box-shadow: 0 10px 24px rgb(38 48 31 / 0.18);
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+}
+.polaroid:nth-child(even) {
+  transform: rotate(1.8deg);
+}
+.polaroid:hover {
+  transform: rotate(0) scale(1.02);
+}
+
+/* ---------- Bordas em onda ----------
+   A própria secção é recortada com uma máscara, por isso o que aparece por baixo
+   é sempre o fundo real da página: sem costuras, sem cores a acertar.
+   A altura é proporcional à largura, logo a forma é igual em qualquer ecrã. */
+:root {
+  --wave-h: clamp(26px, 5.6vw, 80px);
+  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0 V36 C 240 80, 420 0, 720 40 S 1200 76, 1440 30 V0 Z'/%3E%3C/svg%3E");
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 180 10, 360 80, 600 44 S 1000 10, 1200 46 S 1380 70, 1440 40 V80 H0 Z'/%3E%3C/svg%3E");
+  --solid: linear-gradient(#000 0 0);
+  /* traço de pincel usado como máscara (pinta com currentColor) */
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 12 1, 22 7, 32 4 S 50 2, 58 5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.wave-bottom {
+  padding-bottom: var(--wave-h);
+  -webkit-mask:
+    var(--solid) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+    var(--wave-bottom) bottom / 100% var(--wave-h) no-repeat;
+  mask:
+    var(--solid) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+    var(--wave-bottom) bottom / 100% var(--wave-h) no-repeat;
+}
+.wave-top {
+  padding-top: var(--wave-h);
+  -webkit-mask:
+    var(--wave-top) top / 100% var(--wave-h) no-repeat,
+    var(--solid) bottom / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+  mask:
+    var(--wave-top) top / 100% var(--wave-h) no-repeat,
+    var(--solid) bottom / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+}
+.wave-both {
+  padding-block: var(--wave-h);
+  -webkit-mask:
+    var(--wave-top) top / 100% var(--wave-h) no-repeat,
+    var(--solid) center / 100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,
+    var(--wave-bottom) bottom / 100% var(--wave-h) no-repeat;
+  mask:
+    var(--wave-top) top / 100% var(--wave-h) no-repeat,
+    var(--solid) center / 100% calc(100% - 2 * var(--wave-h) + 2px) no-repeat,
+    var(--wave-bottom) bottom / 100% var(--wave-h) no-repeat;
+}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -49,8 +49,15 @@ type Filter = 'todos' | AssociationEvent['category'];
     </section>
   `,
   styles: `
-    .block { margin-top: 2.5rem; }
-    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .block {
+      margin-top: 2.5rem;
+    }
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
     .filters button {
       border: 2px solid var(--c-olive);
       background: transparent;
@@ -61,7 +68,10 @@ type Filter = 'todos' | AssociationEvent['category'];
       text-transform: capitalize;
       cursor: pointer;
     }
-    .filters button.active { background: var(--c-olive); color: var(--c-cream); }
+    .filters button.active {
+      background: var(--c-olive);
+      color: var(--c-cream);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));

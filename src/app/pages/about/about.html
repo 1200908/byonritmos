@@ -90,15 +90,15 @@
   } @else {
     <div class="news">
       @for (n of news.visible(); track n.id) {
-        <a class="news-card card" [href]="n.url" target="_blank" rel="noopener">
-          <img [src]="n.image" [alt]="n.imageAlt" loading="lazy" />
-          <span class="news-body">
-            <small>{{ n.date }} · {{ n.source.name }}</small>
-            <h3>{{ n.title }}</h3>
-            <p>{{ n.summary }}</p>
-            <span class="read-more">Ler notícia original <span class="arrow" aria-hidden="true">→</span></span>
-          </span>
-        </a>
+      <a class="news-card card" [href]="n.url" target="_blank" rel="noopener">
+        <img [src]="n.image" [alt]="n.imageAlt" loading="lazy" />
+        <span class="news-body">
+          <small>{{ n.date }} · {{ n.source.name }}</small>
+          <h3>{{ n.title }}</h3>
+          <p>{{ n.summary }}</p>
+          <span class="read-more">Ler notícia original <span class="arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
       }
     </div>
     @if (news.hasMore()) {

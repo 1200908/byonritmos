@@ -27,7 +27,11 @@ import { CONTACTS } from '../../core/site-data';
     }
   `,
   styles: `
-    :host { display: inline-flex; gap: 0.4rem; align-items: center; }
+    :host {
+      display: inline-flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
     a {
       display: grid;
       place-items: center;
@@ -35,11 +39,23 @@ import { CONTACTS } from '../../core/site-data';
       height: 36px;
       border-radius: 50%;
       color: inherit;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
     }
-    a:hover { background: rgb(127 127 127 / 0.15); transform: translateY(-1px); }
-    svg { width: 20px; height: 20px; }
-    :host(.lg) a { width: 42px; height: 42px; border: 1px solid currentColor; }
+    a:hover {
+      background: rgb(127 127 127 / 0.15);
+      transform: translateY(-1px);
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+    :host(.lg) a {
+      width: 42px;
+      height: 42px;
+      border: 1px solid currentColor;
+    }
   `,
 })
 export class SocialLinks {
