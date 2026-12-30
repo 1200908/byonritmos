@@ -9,6 +9,9 @@ import {
   SponsorGroup,
 } from './models';
 
+export const BYONRITMOS_LOGO_URL =
+  'images/logo-byonritmos.jpg';
+
 export const NAV_LINKS: NavLink[] = [
   { path: '/', label: 'Início' },
   { path: '/agenda', label: 'Agenda' },
@@ -241,7 +244,7 @@ const logo = (file: string) => `images/logos/${file}`;
 export const SPONSOR_GROUPS: SponsorGroup[] = [
   {
     title: 'Organização',
-    sponsors: [{ name: 'Associação Byonritmos', logo: 'images/logo-byonritmos.png' }],
+    sponsors: [{ name: 'Associação Byonritmos', logo: BYONRITMOS_LOGO_URL }],
   },
   {
     title: 'Apoio',

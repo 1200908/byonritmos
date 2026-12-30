@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { EventsService } from '../../core/events.service';
 import { NewsService } from '../../core/news.service';
 import { Pillar } from '../../core/models';
-import { PILLARS } from '../../core/site-data';
+import { BYONRITMOS_LOGO_URL, PILLARS } from '../../core/site-data';
 import { EventCard } from '../../shared/event-card/event-card';
 import { NotifyForm } from '../../shared/notify-form/notify-form';
 
@@ -18,6 +18,7 @@ import { NotifyForm } from '../../shared/notify-form/notify-form';
 export class Home implements OnInit {
   protected readonly events = inject(EventsService);
   protected readonly news = inject(NewsService);
+  protected readonly logoUrl = BYONRITMOS_LOGO_URL;
   protected readonly pillars = PILLARS;
   protected readonly moreEvents = computed(() => this.events.upcoming().slice(1, 4));
 

@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { BYONRITMOS_LOGO_URL } from '../../core/site-data';
 
 /** Logótipo oficial Byonritmos (círculo verde-oliva com penas). */
 @Component({
   selector: 'app-logo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<img
-    src="images/logo-byonritmos.png"
+    [src]="logoUrl"
     alt="Byonritmos"
-    [width]="width()"
+    [width]="size()"
     [height]="size()"
   />`,
   styles: `
@@ -21,7 +22,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   `,
 })
 export class Logo {
-  /** Altura em px; o ficheiro tem proporção 310×232. */
+  /** Tamanho em px da imagem quadrada do logótipo oficial. */
   readonly size = input(48);
-  protected readonly width = computed(() => Math.round((this.size() * 310) / 232));
+  protected readonly logoUrl = BYONRITMOS_LOGO_URL;
 }

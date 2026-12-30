@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MILESTONES } from '../../core/site-data';
+import { BYONRITMOS_LOGO_URL, MILESTONES } from '../../core/site-data';
 import { NewsService } from '../../core/news.service';
 import { PageHeader } from '../../shared/page-header/page-header';
 
@@ -12,6 +12,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
   styleUrl: './about.css',
 })
 export class About implements OnInit {
+  protected readonly logoUrl = BYONRITMOS_LOGO_URL;
   protected readonly milestones = [...MILESTONES].reverse();
   protected readonly news = inject(NewsService);
 
